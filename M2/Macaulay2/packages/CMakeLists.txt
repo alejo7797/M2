@@ -38,13 +38,14 @@ set(CheckDocumentation       "true" CACHE STRING "check documentation for comple
 set(IgnoreExampleErrors     "false" CACHE STRING "ignore errors in example code")
 set(RemakeAllDocumentation  "false" CACHE STRING "remake all documentation")
 set(RerunExamples           "false" CACHE STRING "rerun example outpuat files")
+set(CacheExampleOutput       "true" CACHE STRING "cache example output files in source tree")
 ## Arguments to the M2 subprocess that runs individual tests and examples; see runFile in m2/run.m2
 set(ArgumentMode "InvertArgs|SetOutputFile|SetCaptureErr|NoCapture" # |ArgNoThreads for --no-threads
   CACHE INTERNAL "bitmask for ctest check arguments")
 
 # Allow arguments above to be set via environment variables
 foreach(_var in ITEMS PACKAGES PACKAGES_DEVEL errorDepth debugLevel gbTrace
-    CheckDocumentation IgnoreExampleErrors RemakeAllDocumentation RerunExamples ArgumentMode)
+    CheckDocumentation IgnoreExampleErrors RemakeAllDocumentation RerunExamples CacheExampleOutput ArgumentMode)
   if(DEFINED ENV{${_var}})
     message("## Set via environment:   ${_var}\t= $ENV{${_var}} (default: ${${_var}})")
     set(${_var} "$ENV{${_var}}")
@@ -61,6 +62,7 @@ set(M2_ARGS -q --stop --silent --no-preload --no-threads -e errorDepth=${errorDe
 set(M2_INSTALL_TEMPLATE [[installPackage("@package@",
   Verbose                => $<IF:$<BOOL:${VERBOSE}>,true,false>,
   RerunExamples          => ${RerunExamples},
+  CacheExampleOutput     => ${CacheExampleOutput},
   CheckDocumentation     => ${CheckDocumentation},
   IgnoreExampleErrors    => ${IgnoreExampleErrors},
   RemakeAllDocumentation => ${RemakeAllDocumentation},
